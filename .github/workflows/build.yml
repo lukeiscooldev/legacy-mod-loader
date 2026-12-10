@@ -1,0 +1,22 @@
+name: build 32-bit mod loader
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Android NDK
+        id: setup-ndk
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r26b
+      - name: Build armeabi-v7a (32-bit)
+        env:
+          NDK: ${{ steps.setup-ndk.outputs.ndk-path }}
+        run: sh build.sh armv7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: armeabi-v7a
+          path: out/armeabi-v7a/
